@@ -1,329 +1,225 @@
-# Especificación del MVP — AutoCuenta
+# Especificación — AutoCuenta
 
 > Documento vivo. Si una decisión cambia, se actualiza acá primero y después en el código.
 
 ## 1. Resumen
 
-**Propuesta de valor:** Que el dueño sepa cuánto gana cada vehículo y cuánto le corresponde a cada conductor cada semana, sin discusiones.
+**Propuesta de valor:** Liquidación diaria del chofer, deudas pendientes y ganancia real por vehículo.
 
-**Problema:** Los ingresos y gastos de cada auto se anotan en cuadernos o mensajes; al liquidar con el conductor hay discusiones sobre combustible, repuestos y porcentajes, y no se sabe qué vehículo es realmente rentable.
+**Cliente objetivo:** Dueños de taxis, micros y motos de reparto. **Usuario principal:** dueño de los vehículos.
 
-**Cómo se resuelve hoy:** Cuaderno, planillas de Excel y mensajes de WhatsApp.
+**Problema (por validar con entrevistas):** hoy se resuelve con cuaderno, planillas o mensajes sueltos, y cuesta:
+- Saber quién maneja qué.
+- Controlar lo que entrega cada chofer.
+- Repartir bien los costos.
+- Llevar el saldo de cada chofer.
+- Cerrar cuentas sin discusión.
+- Decidir qué vehículo conviene.
 
-**Usuario objetivo:** Dueño de 1 a 20 vehículos con conductores a porcentaje o a cuota, que liquida semanalmente.
+**Métricas de éxito**
+- Cargar un registro nuevo en menos de 1 minuto.
+- Encontrar un registro existente en menos de 10 segundos.
+- Al menos un cliente del piloto acepta pagar después de dos semanas de uso.
 
-**Métricas de éxito del MVP:**
+## 2. Alcance
 
-- Registrar un ingreso o gasto en menos de 15 segundos.
-- Generar la liquidación semanal de un conductor en un toque.
-- Ver la rentabilidad de cada vehículo del período.
+### Ya programado
+- Lista principal: ver registros y abrir uno.
+- Alta: cargar un registro nuevo con validación.
+- Detalle: ver el registro, sus movimientos y el total.
 
-## 2. Alcance del MVP
+### Incluido en la 1.0
+- Editar y borrar registros.
+- Vehículos y choferes.
+- Entrega diaria.
+- Gastos.
+- Deudas y adelantos.
+- Comprobante de liquidación.
+- Ganancia por vehículo.
+- Respaldo y restauración de la base.
 
-### Incluido
-
-- Registro de vehículos y conductores, con sus asignaciones.
-- Registro de ingresos y gastos por unidad, como combustible o mantenimiento.
-- Liquidación semanal por conductor.
-- Cálculo de rentabilidad por vehículo en un periodo.
-- Recordatorios de mantenimiento y de documentos.
-- Exportación a CSV para contabilidad.
-
-### Fuera del MVP
-
-- Cuentas de usuario, inicio de sesión y multiusuario.
-- Servidor propio, nube o sincronización entre dispositivos.
-- Pagos en línea o pasarelas de cobro.
-- Publicación en App Store (iOS).
-- Cualquier servicio de pago o con costo recurrente.
+### Fuera de la 1.0
+- Facturación fiscal.
+- Cobros o pagos en línea dentro de la app.
+- Publicación en App Store.
+- Varios negocios en una misma instalación.
 
 ## 3. Reglas de negocio
 
-Reglas que el código **debe** cumplir. Cada una se cubre con pruebas automáticas cuando es lógica pura.
+### Generales
+- **RB-01** Ningún registro se guarda sin sus campos obligatorios.
+- **RB-02** Los montos son números mayores o iguales a cero, en bolivianos.
+- **RB-03** Las fechas se guardan en formato ISO y se muestran en formato local.
+- **RB-04** Toda acción que borra o anula pide confirmación.
+- **RB-05** Los totales y saldos se calculan desde los movimientos; no se escriben a mano.
 
-- **RN-01** Un movimiento es de tipo ingreso o gasto y siempre pertenece a un vehículo; el conductor es opcional.
-- **RN-02** Un vehículo tiene a lo sumo un conductor asignado vigente a la vez.
-- **RN-03** Categorías base de gasto: combustible, mantenimiento, repuestos, lavado, multas, documentos, otros.
-- **RN-04** Liquidación del conductor = ingresos del período × porcentaje del conductor − gastos marcados «a cargo del conductor».
-- **RN-05** Si la liquidación es negativa, queda como saldo a favor del dueño y se arrastra a la semana siguiente.
-- **RN-06** Una liquidación cerrada no se edita; los errores se corrigen con un movimiento de ajuste en la semana siguiente.
-- **RN-07** Rentabilidad del vehículo = ingresos − gastos del período; margen = rentabilidad ÷ ingresos.
+### De la propuesta
+- **RP-01** Un vehículo no tiene dos choferes a la vez.
+- **RP-02** Un día libre se marca y no genera deuda.
+- **RP-03** No se descuenta dos veces el mismo gasto.
+- **RP-04** Un pago no supera la deuda.
+- **RP-05** Un período ya liquidado no se vuelve a sumar.
+- **RP-06** Un vehículo sin movimientos muestra cero.
 
 ## 4. Historias de usuario y criterios de aceptación
 
 Formato: **Dado** un contexto, **Cuando** el usuario hace algo, **Entonces** pasa algo verificable.
 
-### HU-01 — Registrar vehículos y conductores
+### HU-01 — Vehículos y choferes
 
-**Como** dueño **quiero** cargar mis vehículos y conductores y asignarlos **para** saber quién maneja qué.
+**Como** dueño de los vehículos **quiero** vehículos y choferes **para** saber quién maneja qué.
 
-**Fase:** 2 — Vehículos, conductores y movimientos
+**Fase:** ver [PLANNING.md](PLANNING.md). **Funciona sin conexión.**
 
-**Criterios de aceptación:**
+- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando asigno un chofer a un vehículo, entonces queda el historial de asignaciones.
+- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-01, entonces la app lo impide o lo avisa: «Un vehículo no tiene dos choferes a la vez».
+- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
-1. **Dado:** un vehículo libre. **Cuando:** lo asigno a un conductor con 50%. **Entonces:** queda vigente la asignación con su porcentaje.
-2. **Dado:** un vehículo con conductor vigente. **Cuando:** intento asignar otro. **Entonces:** la app pide cerrar la asignación actual primero.
+### HU-02 — Entrega diaria
 
-Criterios comunes a toda historia:
+**Como** dueño de los vehículos **quiero** entrega diaria **para** controlar lo que entrega cada chofer.
 
-- [ ] Funciona sin conexión a internet.
-- [ ] Los datos persisten al cerrar y reabrir la app.
-- [ ] Los errores de validación se muestran en español y junto al campo.
-- [ ] Hay un estado vacío claro cuando todavía no hay datos.
+**Fase:** ver [PLANNING.md](PLANNING.md). **Funciona sin conexión.**
 
-### HU-02 — Registrar ingresos y gastos
+- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando registro la entrega del día, entonces veo la diferencia con lo pactado.
+- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-02, entonces la app lo impide o lo avisa: «Un día libre se marca y no genera deuda».
+- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
-**Como** dueño **quiero** anotar ingresos y gastos por vehículo **para** tener las cuentas al día.
+### HU-03 — Gastos
 
-**Fase:** 2 — Vehículos, conductores y movimientos
+**Como** dueño de los vehículos **quiero** gastos **para** repartir bien los costos.
 
-**Criterios de aceptación:**
+**Fase:** ver [PLANNING.md](PLANNING.md). **Funciona sin conexión.**
 
-1. **Dado:** un gasto de combustible de 200 Bs. **Cuando:** lo registro con la categoría y el vehículo. **Entonces:** aparece en el historial del vehículo.
-2. **Dado:** un monto menor o igual a 0. **Cuando:** intento guardar. **Entonces:** la app lo rechaza.
+- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando registro un gasto y quién lo asume, entonces se descuenta del dueño o del chofer.
+- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-03, entonces la app lo impide o lo avisa: «No se descuenta dos veces el mismo gasto».
+- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
-Criterios comunes a toda historia:
+### HU-04 — Deudas y adelantos
 
-- [ ] Funciona sin conexión a internet.
-- [ ] Los datos persisten al cerrar y reabrir la app.
-- [ ] Los errores de validación se muestran en español y junto al campo.
-- [ ] Hay un estado vacío claro cuando todavía no hay datos.
+**Como** dueño de los vehículos **quiero** deudas y adelantos **para** llevar el saldo de cada chofer.
 
-### HU-03 — Liquidación semanal por conductor
+**Fase:** ver [PLANNING.md](PLANNING.md). **Funciona sin conexión.**
 
-**Como** dueño **quiero** generar la liquidación de la semana **para** pagar al conductor lo justo.
+- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando hay faltante o doy un adelanto, entonces el saldo se acumula hasta pagarse.
+- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-04, entonces la app lo impide o lo avisa: «Un pago no supera la deuda».
+- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
-**Fase:** 3 — Liquidación semanal
+### HU-05 — Comprobante de liquidación
 
-**Criterios de aceptación:**
+**Como** dueño de los vehículos **quiero** comprobante de liquidación **para** cerrar cuentas sin discusión.
 
-1. **Dado:** ingresos de 2.000 Bs con 50% y 150 Bs de combustible a cargo del conductor. **Cuando:** genero la liquidación. **Entonces:** el total es 850 Bs y se muestra el detalle.
-2. **Dado:** una liquidación cerrada. **Cuando:** intento editarla. **Entonces:** solo puedo consultarla.
+**Fase:** ver [PLANNING.md](PLANNING.md). **Funciona sin conexión.**
 
-Criterios comunes a toda historia:
+- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando genero la liquidación del período, entonces sale un PDF con entregas, descuentos y saldo.
+- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-05, entonces la app lo impide o lo avisa: «Un período ya liquidado no se vuelve a sumar».
+- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
-- [ ] Funciona sin conexión a internet.
-- [ ] Los datos persisten al cerrar y reabrir la app.
-- [ ] Los errores de validación se muestran en español y junto al campo.
-- [ ] Hay un estado vacío claro cuando todavía no hay datos.
+### HU-06 — Ganancia por vehículo
 
-### HU-04 — Rentabilidad por vehículo
+**Como** dueño de los vehículos **quiero** ganancia por vehículo **para** decidir qué vehículo conviene.
 
-**Como** dueño **quiero** ver ingresos, gastos y margen por vehículo en un período **para** decidir qué unidades conservar.
+**Fase:** ver [PLANNING.md](PLANNING.md). **Funciona sin conexión.**
 
-**Fase:** 4 — Reportes de rentabilidad
-
-**Criterios de aceptación:**
-
-1. **Dado:** un período elegido. **Cuando:** abro Rentabilidad. **Entonces:** veo cada vehículo con ingresos, gastos, resultado y margen ordenados de mayor a menor.
-
-Criterios comunes a toda historia:
-
-- [ ] Funciona sin conexión a internet.
-- [ ] Los datos persisten al cerrar y reabrir la app.
-- [ ] Los errores de validación se muestran en español y junto al campo.
-- [ ] Hay un estado vacío claro cuando todavía no hay datos.
-
-### HU-05 — Recordatorios de mantenimiento y documentos
-
-**Como** dueño **quiero** recibir avisos de vencimientos **para** evitar multas y averías.
-
-**Fase:** 5 — Recordatorios y exportación
-
-**Criterios de aceptación:**
-
-1. **Dado:** un SOAT que vence en 30 días. **Cuando:** llega la fecha del aviso. **Entonces:** recibo una notificación local con el vehículo.
-
-Criterios comunes a toda historia:
-
-- [ ] Funciona sin conexión a internet.
-- [ ] Los datos persisten al cerrar y reabrir la app.
-- [ ] Los errores de validación se muestran en español y junto al campo.
-- [ ] Hay un estado vacío claro cuando todavía no hay datos.
-
-### HU-06 — Exportar para contabilidad
-
-**Como** dueño **quiero** exportar movimientos y liquidaciones a CSV **para** pasarlos al contador.
-
-**Fase:** 5 — Recordatorios y exportación
-
-**Criterios de aceptación:**
-
-1. **Dado:** movimientos del mes. **Cuando:** toco «Exportar CSV». **Entonces:** se genera un archivo con una fila por movimiento y sus categorías.
-
-Criterios comunes a toda historia:
-
-- [ ] Funciona sin conexión a internet.
-- [ ] Los datos persisten al cerrar y reabrir la app.
-- [ ] Los errores de validación se muestran en español y junto al campo.
-- [ ] Hay un estado vacío claro cuando todavía no hay datos.
+- [ ] **Flujo principal:** Dado que la app tiene datos cargados, cuando abro el reporte mensual, entonces ganancia es entregas menos gastos del dueño.
+- [ ] **Caso borde:** Dado el mismo contexto, cuando se intenta lo contrario de la regla RP-06, entonces la app lo impide o lo avisa: «Un vehículo sin movimientos muestra cero».
+- [ ] **Persistencia:** Dado que terminé la acción, cuando cierro y abro la app, entonces el resultado sigue ahí.
+- [ ] **Validación:** Dado un dato obligatorio vacío, cuando intento guardar, entonces veo qué falta y no se guarda nada.
 
 ## 5. Pantallas y navegación
+- `app/index.tsx` — Lista principal.
+- `app/nuevo.tsx` — Alta.
+- `app/detalle/[id].tsx` — Detalle.
+- HU-01: Fichas de vehículo y chofer.
+- HU-02: Carga del día.
+- HU-03: Gastos del vehículo.
+- HU-04: Cuenta del chofer.
+- HU-05: Vista previa y compartir.
+- HU-06: Ranking de vehículos.
 
-| Pantalla | Qué muestra | Acciones principales |
-|---|---|---|
-| Inicio | Resultado de la semana, vehículos y liquidaciones pendientes | Registrar ingreso o gasto |
-| Vehículos | Lista con conductor actual y resultado del mes | Crear, editar |
-| Conductores | Lista con vehículo asignado | Crear, editar |
-| Asignaciones | Historial por vehículo con porcentaje | Asignar, cerrar asignación |
-| Nuevo movimiento | Tipo, vehículo, conductor, categoría, monto, a cargo del conductor, fecha | Guardar |
-| Liquidación semanal | Detalle por conductor y semana | Cerrar, compartir |
-| Rentabilidad | Ranking de vehículos por período | Cambiar período, exportar |
-
-**Navegación:** la pantalla de inicio es el punto de partida; desde ahí se llega a cada sección con un toque y se vuelve con el botón atrás. Las acciones frecuentes (nuevo registro) están siempre a la vista. La navegación se implementa con Expo Router (rutas por archivo en `app/`).
+Detalle en [PANTALLAS.md](PANTALLAS.md).
 
 ## 6. Modelo de datos
-
-Base SQLite local versionada con `PRAGMA user_version`. Las fechas se guardan como texto ISO 8601 y los montos como números reales (en bolivianos).
-
-### `vehiculos`
-
-Cada vehículo de la flota.
-
-| Campo | Tipo | Reglas |
-|---|---|---|
-| `id` | INTEGER | Clave primaria autoincremental |
-| `placa` | TEXT | Obligatorio; Único |
-| `modelo` | TEXT | Obligatorio |
-| `anio` | INTEGER | Opcional |
-| `activo` | INTEGER | Obligatorio; Por defecto 1 |
-
-### `conductores`
-
-Conductores con su teléfono.
-
-| Campo | Tipo | Reglas |
-|---|---|---|
-| `id` | INTEGER | Clave primaria autoincremental |
-| `nombre` | TEXT | Obligatorio |
-| `telefono` | TEXT | Opcional |
-| `activo` | INTEGER | Obligatorio; Por defecto 1 |
-
-### `asignaciones`
-
-Qué conductor maneja qué vehículo, desde cuándo y con qué porcentaje (nueva respecto al README: materializa «asignaciones»).
-
-| Campo | Tipo | Reglas |
-|---|---|---|
-| `id` | INTEGER | Clave primaria autoincremental |
-| `vehiculo_id` | INTEGER | Obligatorio; Referencia a vehiculos |
-| `conductor_id` | INTEGER | Obligatorio; Referencia a conductores |
-| `desde` | TEXT | Obligatorio |
-| `hasta` | TEXT | Opcional |
-| `porcentaje_conductor` | REAL | Obligatorio; Por defecto 50 |
-
-### `movimientos`
-
-Ingresos y gastos por unidad, con categoría y si el gasto es a cargo del conductor.
-
-| Campo | Tipo | Reglas |
-|---|---|---|
-| `id` | INTEGER | Clave primaria autoincremental |
-| `vehiculo_id` | INTEGER | Obligatorio; Referencia a vehiculos |
-| `conductor_id` | INTEGER | Referencia a conductores |
-| `tipo` | TEXT | Obligatorio |
-| `categoria` | TEXT | Obligatorio |
-| `monto` | REAL | Obligatorio |
-| `a_cargo_conductor` | INTEGER | Obligatorio; Por defecto 0 |
-| `nota` | TEXT | Opcional |
-| `fecha` | TEXT | Obligatorio |
-
-### `liquidaciones`
-
-Cierres semanales por conductor.
-
-| Campo | Tipo | Reglas |
-|---|---|---|
-| `id` | INTEGER | Clave primaria autoincremental |
-| `conductor_id` | INTEGER | Obligatorio; Referencia a conductores |
-| `desde` | TEXT | Obligatorio |
-| `hasta` | TEXT | Obligatorio |
-| `total` | REAL | Obligatorio |
-| `cerrada` | INTEGER | Obligatorio; Por defecto 0 |
-
-Detalle de la política de migraciones: nunca editar una migración publicada; agregar una nueva al final de la lista en `src/db/schema.ts`.
+Tablas actuales: `vehiculos`, `conductores`, `asignaciones`, `movimientos`, `liquidaciones`. Cambios previstos y SQL en [DATOS.md](DATOS.md).
 
 ## 7. Casos borde a contemplar
-
-- Conductor que cambia de vehículo a mitad de semana: la liquidación suma por movimiento, no por asignación vigente.
-- Gasto compartido entre dos vehículos: registrar un movimiento por vehículo.
-- Porcentaje que cambia a mitad de período: aplica desde la fecha de la nueva asignación.
-- Vehículo vendido: se archiva sin perder historial.
-- Movimiento con fecha futura: se advierte pero se permite.
+- Base vacía en el primer uso.
+- Nombres repetidos, textos muy largos y caracteres especiales.
+- Permiso de cámara, ubicación o avisos denegado.
+- La app se cierra en medio de un guardado.
+- Cambio de fecha o zona horaria del teléfono.
+- Un vehículo no tiene dos choferes a la vez.
+- Un día libre se marca y no genera deuda.
+- No se descuenta dos veces el mismo gasto.
+- Un pago no supera la deuda.
+- Un período ya liquidado no se vuelve a sumar.
+- Un vehículo sin movimientos muestra cero.
 
 ## 8. Requisitos no funcionales
+- Uso sin conexión en todo lo que no dependa de un servidor.
+- Textos en español.
+- Listas fluidas con 1.000 registros.
+- Botones táctiles de al menos 44 puntos y buen contraste.
+- Datos personales mínimos y borrables.
 
-- **Offline total:** ninguna función del MVP requiere internet.
-- **Rendimiento:** la app abre en menos de 2 segundos; las listas responden de inmediato con cientos de registros (consultas con índices y listas virtualizadas).
-- **Privacidad:** los datos nunca salen del teléfono, salvo lo que el usuario comparte a propósito.
-- **Idioma y formato:** español de Bolivia, montos en bolivianos (Bs) con dos decimales, fechas día/mes/año.
-- **Usabilidad:** botones grandes, formularios cortos y flujos de pocos toques; pensado para usarse de pie y con una mano.
-- **Accesibilidad básica:** contraste suficiente, etiquetas de accesibilidad en botones y tamaño de texto que respeta el ajuste del sistema.
-- **Calidad:** `npm run lint`, `npx tsc --noEmit` y `npm test` pasan en cada commit (CI en GitHub Actions).
-- **Compatibilidad:** Android 8 o superior (probado con Expo Go y con el APK).
-
-### Capacidades de Expo que usa
-
-| Paquete | Para qué | Permiso |
-|---|---|---|
-| `expo-notifications` | Recordatorios locales (programados en el teléfono, sin servidor) | Notificaciones |
-| `expo-file-system` | Guardar y leer archivos locales (CSV, respaldos) | — |
-| `expo-sharing` | Compartir PDF, CSV o respaldos con otras apps | — |
+### Capacidades que usa
+| Módulo | Para qué |
+|---|---|
+| expo-sqlite | Datos locales |
+| expo-print | Generar PDF |
+| expo-sharing | Compartir archivos |
 
 ## 9. Riesgos y mitigaciones
-
 | Riesgo | Mitigación |
 |---|---|
-| Disputas por el criterio de liquidación | Reglas visibles en pantalla y detalle de cada línea. |
-| Datos incompletos por no registrar a tiempo | Registro rápido y recordatorio diario opcional. |
-| Cambios de esquema que rompan datos | Migraciones con `PRAGMA user_version`; nunca editar una migración publicada |
-| El alcance crece | Todo lo que no esté en la sección 2 va a «Después del MVP» en el [ROADMAP](ROADMAP.md) |
+| El problema no es lo bastante importante | Entrevistar antes de construir |
+| Cargar datos a mano cansa | Medir el tiempo de carga en el piloto |
+| Se pierde o daña el teléfono | Respaldo y restauración |
+| Permiso denegado | Alternativa manual en cada función |
 
-## 10. Criterios para lanzar el MVP (v1.0.0)
-
-- [ ] Todas las historias de la sección 4 cumplen sus criterios de aceptación.
-- [ ] Todas las reglas de negocio de la sección 3 tienen pruebas o verificación manual.
-- [ ] Probado en un teléfono Android real, en modo avión.
-- [ ] APK generado con `npm run build:apk` e instalado en un teléfono limpio.
-- [ ] README con capturas de pantalla y CHANGELOG actualizado.
-- [ ] Release v1.0.0 publicado con el APK adjunto.
+## 10. Criterios para lanzar la 1.0.0
+- [ ] Todas las historias aceptadas.
+- [ ] `npx tsc --noEmit` y `npm test` sin errores.
+- [ ] APK probado en un teléfono limpio y en modo avión.
+- [ ] Respaldo y restauración probados.
+- [ ] Piloto de dos semanas sin errores que impidan trabajar.
 
 ## 11. Glosario
-
-| Término | Significado en AutoCuenta |
-|---|---|
-| `vehiculos` | Cada vehículo de la flota. |
-| `conductores` | Conductores con su teléfono. |
-| `asignaciones` | Qué conductor maneja qué vehículo, desde cuándo y con qué porcentaje (nueva respecto al README: materializa «asignaciones»). |
-| `movimientos` | Ingresos y gastos por unidad, con categoría y si el gasto es a cargo del conductor. |
-| `liquidaciones` | Cierres semanales por conductor. |
-| `movimientos.tipo` | Valores: ingreso, gasto |
-| `movimientos.categoria` | Valores: viajes, otros_ingresos, combustible, mantenimiento, repuestos, lavado, multas, documentos, otros |
+- **vehiculos**: tabla con placa, modelo, anio, activo.
+- **conductores**: tabla con nombre, telefono, activo.
+- **asignaciones**: tabla con vehiculo id, conductor id, desde, hasta, porcentaje conductor.
+- **movimientos**: tabla con vehiculo id, conductor id, tipo, categoria, monto, a cargo conductor, nota, fecha.
+- **liquidaciones**: tabla con conductor id, desde, hasta, total, cerrada.
 
 ## 12. Mensajes estándar
-
 | Situación | Mensaje |
 |---|---|
-| Campo obligatorio vacío | Completá este campo |
-| Número inválido | Ingresá un número válido |
-| Monto cero o negativo | El monto debe ser mayor a 0 |
-| Fecha inválida | Fecha no válida |
-| Guardado correcto | Guardado |
-| Error al guardar | No se pudo guardar. Intentá de nuevo |
-| Confirmar borrado | ¿Borrar «{nombre}»? No se puede deshacer |
-| Lista vacía | Todavía no hay nada acá. Tocá «+» para empezar |
+| Guardado | Guardado correctamente. |
+| Error al guardar | No se pudo guardar. Intentá de nuevo. |
+| Campo vacío | Completá este campo. |
+| Lista vacía | Todavía no hay registros. |
+| Confirmar borrado | ¿Seguro que querés borrarlo? Esta acción no se puede deshacer. |
+| RP-01 | Un vehículo no tiene dos choferes a la vez. |
+| RP-02 | Un día libre se marca y no genera deuda. |
+| RP-03 | No se descuenta dos veces el mismo gasto. |
+| RP-04 | Un pago no supera la deuda. |
+| RP-05 | Un período ya liquidado no se vuelve a sumar. |
+| RP-06 | Un vehículo sin movimientos muestra cero. |
 
 ## 13. Trazabilidad
-
-| Historia | Fase | Casos de prueba |
-|---|---|---|
-| HU-01 Registrar vehículos y conductores | 2 | CP-01-1, CP-01-2 |
-| HU-02 Registrar ingresos y gastos | 2 | CP-02-1, CP-02-2 |
-| HU-03 Liquidación semanal por conductor | 3 | CP-03-1, CP-03-2 |
-| HU-04 Rentabilidad por vehículo | 4 | CP-04-1 |
-| HU-05 Recordatorios de mantenimiento y documentos | 5 | CP-05-1 |
-| HU-06 Exportar para contabilidad | 5 | CP-06-1 |
+| Historia | Regla | Pantalla | Datos |
+|---|---|---|---|
+| HU-01 | RP-01 | Fichas de vehículo y chofer | choferes(nombre, telefono), asignaciones(vehiculo_id, chofer_id, desde, hasta) |
+| HU-02 | RP-02 | Carga del día | entregas(asignacion_id, fecha, pactado, entregado) |
+| HU-03 | RP-03 | Gastos del vehículo | gastos(vehiculo_id, monto, asume) |
+| HU-04 | RP-04 | Cuenta del chofer | saldos(chofer_id, tipo, monto, fecha) |
+| HU-05 | RP-05 | Vista previa y compartir | liquidaciones(chofer_id, desde, hasta, total) |
+| HU-06 | RP-06 | Ranking de vehículos | consulta de entregas y gastos |
 
 ## 14. Documentos relacionados
-
-- [DATOS.md](DATOS.md) · [PANTALLAS.md](PANTALLAS.md) · [PRUEBAS.md](PRUEBAS.md) · [BACKLOG.md](BACKLOG.md) · [ROADMAP.md](ROADMAP.md) · [PLANNING.md](PLANNING.md)
+[PROPUESTA.md](PROPUESTA.md) · [PLANNING.md](PLANNING.md) · [ROADMAP.md](ROADMAP.md) · [BACKLOG.md](BACKLOG.md) · [DATOS.md](DATOS.md) · [PANTALLAS.md](PANTALLAS.md) · [PRUEBAS.md](PRUEBAS.md) · [ARQUITECTURA.md](ARQUITECTURA.md)

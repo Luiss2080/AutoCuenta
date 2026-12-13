@@ -1,316 +1,209 @@
-# Pantallas y flujos — AutoCuenta
+# Pantallas — AutoCuenta
 
-> Guía de interfaz para construir cada pantalla: ruta, contenido, estados y bosquejo. Complementa la sección 5 de [SPEC.md](SPEC.md).
+## Mapa de navegación
+```
+app/index.tsx  (Lista principal)
+├── app/nuevo.tsx  (Alta)
+├── app/detalle/[id].tsx  (Detalle)
+├── app/vehiculos-y-choferes.tsx  (HU-01, propuesta)
+├── app/entrega-diaria.tsx  (HU-02, propuesta)
+├── app/gastos.tsx  (HU-03, propuesta)
+├── app/deudas-y-adelantos.tsx  (HU-04, propuesta)
+├── app/comprobante-liquidacion.tsx  (HU-05, propuesta)
+└── app/ganancia-vehiculo.tsx  (HU-06, propuesta)
+```
+Las rutas marcadas como propuesta son sugeridas; algunas pueden quedar como sección del detalle.
 
-## 1. Mapa de rutas
+## Elementos comunes
+- Encabezado con título y botón volver.
+- Botón principal abajo, visible con el teclado cerrado.
+- Estado **cargando**, estado **vacío** con la acción para empezar y estado **error** con «Reintentar».
+- Confirmación antes de borrar o anular.
 
-| Pantalla | Archivo (Expo Router) | Tipo |
-|---|---|---|
-| Inicio | `app/index.tsx` | Inicio |
-| Vehículos | `app/vehiculos.tsx` | Lista / vista |
-| Conductores | `app/conductores.tsx` | Lista / vista |
-| Asignaciones | `app/asignaciones.tsx` | Lista / vista |
-| Nuevo movimiento | `app/nuevo-movimiento.tsx` | Formulario |
-| Liquidación semanal | `app/liquidacion-semanal.tsx` | Lista / vista |
-| Rentabilidad | `app/rentabilidad.tsx` | Lista / vista |
+## Pantallas ya programadas
 
-**Convenciones de interfaz**
+### Lista principal — `app/index.tsx`
+- **Objetivo:** Ver registros y abrir uno.
+- **Estado vacío:** «Todavía no hay registros».
+- **Pendiente:** editar, borrar y buscar.
 
-- Una acción principal por pantalla, en un botón grande abajo o en un botón flotante.
-- Los formularios se abren como pantalla completa, validan al enviar y muestran el error junto al campo.
-- Toda lista tiene estado vacío con una frase y un botón que lleva a la acción.
-- Las acciones que borran piden confirmación explícita con el nombre del registro.
-- El botón atrás nunca pierde datos sin avisar: si el formulario tiene cambios, se pregunta antes de salir.
-- Textos en español de Bolivia (voseo opcional, siempre claros); montos como `Bs 1.250,00`.
+### Alta — `app/nuevo.tsx`
+- **Objetivo:** Cargar un registro nuevo con validación.
+- **Estado vacío:** «Todavía no hay registros».
+- **Pendiente:** editar, borrar y buscar.
 
-## 2. Detalle por pantalla
+### Detalle — `app/detalle/[id].tsx`
+- **Objetivo:** Ver el registro, sus movimientos y el total.
+- **Estado vacío:** «Todavía no hay registros».
+- **Pendiente:** editar, borrar y buscar.
 
-### 2.1 Inicio
+## Pantallas de la propuesta
 
-- **Archivo:** `app/index.tsx`
-- **Qué muestra:** Resultado de la semana, vehículos y liquidaciones pendientes
-- **Acciones:** Registrar ingreso o gasto
+### HU-01 Vehículos y choferes — `app/vehiculos-y-choferes.tsx`
 
-**Bosquejo**
+**Qué muestra:** Fichas de vehículo y chofer.
+
+**Objetivo:** saber quién maneja qué.
 
 ```
 ┌──────────────────────────────┐
-│ AutoCuenta                   │
+│ ← Vehículos y choferes       │
 ├──────────────────────────────┤
-│ [ Resumen y alertas ]        │
-│                              │
-│  ▸ Vehículos                │
-│  ▸ Conductores              │
-│  ▸ Asignaciones             │
-│  ▸ Liquidación semanal      │
-│                              │
+│ Resumen o búsqueda           │
+│ Lista / formulario           │
+│ Avisos de validación         │
+├──────────────────────────────┤
+│      [ Acción principal ]    │
 └──────────────────────────────┘
 ```
 
-**Estados**
+**Flujo:** asigno un chofer a un vehículo → queda el historial de asignaciones.
 
-| Estado | Qué ve el usuario |
+| Estado | Qué se ve |
 |---|---|
-| Cargando | Indicador breve; la base es local, rara vez se nota |
-| Vacío | Todavía no hay información para mostrar. |
-| Con datos | Resultado de la semana, vehículos y liquidaciones pendientes |
-| Error | Mensaje «No se pudo guardar/cargar. Intentá de nuevo» con botón de reintento; el error técnico va a la consola |
-| Sin cambios (formularios) | El botón guardar queda deshabilitado hasta que haya cambios válidos |
+| Cargando | Indicador sin bloquear el botón volver |
+| Vacío | Explicación corta y botón para empezar |
+| Éxito | «Guardado correctamente.» |
+| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Regla incumplida | «Un vehículo no tiene dos choferes a la vez.» |
 
-**Accesibilidad:** cada botón con `accessibilityLabel`, áreas táctiles de 48 px o más, no depender solo del color para indicar estado.
+### HU-02 Entrega diaria — `app/entrega-diaria.tsx`
 
-### 2.2 Vehículos
+**Qué muestra:** Carga del día.
 
-- **Archivo:** `app/vehiculos.tsx`
-- **Qué muestra:** Lista con conductor actual y resultado del mes
-- **Acciones:** Crear, editar
-- **Historias relacionadas:** HU-01, HU-02, HU-03, HU-04 (sugerido por coincidencia de temas; confirmar al construir).
-
-**Bosquejo**
+**Objetivo:** controlar lo que entrega cada chofer.
 
 ```
 ┌──────────────────────────────┐
-│ ←  Vehículos                   │
+│ ← Entrega diaria             │
 ├──────────────────────────────┤
-│ placa · anio                 │
-│ placa · anio                 │
-│ placa · anio                 │
-│                              │
-│                         (+)  │
+│ Resumen o búsqueda           │
+│ Lista / formulario           │
+│ Avisos de validación         │
+├──────────────────────────────┤
+│      [ Acción principal ]    │
 └──────────────────────────────┘
 ```
 
-**Estados**
+**Flujo:** registro la entrega del día → veo la diferencia con lo pactado.
 
-| Estado | Qué ve el usuario |
+| Estado | Qué se ve |
 |---|---|
-| Cargando | Indicador breve; la base es local, rara vez se nota |
-| Vacío | Todavía no hay vehiculos. Tocá «Crear» para empezar. |
-| Con datos | Lista con conductor actual y resultado del mes |
-| Error | Mensaje «No se pudo guardar/cargar. Intentá de nuevo» con botón de reintento; el error técnico va a la consola |
-| Sin cambios (formularios) | El botón guardar queda deshabilitado hasta que haya cambios válidos |
+| Cargando | Indicador sin bloquear el botón volver |
+| Vacío | Explicación corta y botón para empezar |
+| Éxito | «Guardado correctamente.» |
+| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Regla incumplida | «Un día libre se marca y no genera deuda.» |
 
-**Accesibilidad:** cada botón con `accessibilityLabel`, áreas táctiles de 48 px o más, no depender solo del color para indicar estado.
+### HU-03 Gastos — `app/gastos.tsx`
 
-### 2.3 Conductores
+**Qué muestra:** Gastos del vehículo.
 
-- **Archivo:** `app/conductores.tsx`
-- **Qué muestra:** Lista con vehículo asignado
-- **Acciones:** Crear, editar
-- **Historias relacionadas:** HU-01, HU-02, HU-03, HU-04 (sugerido por coincidencia de temas; confirmar al construir).
-
-**Bosquejo**
+**Objetivo:** repartir bien los costos.
 
 ```
 ┌──────────────────────────────┐
-│ ←  Conductores                 │
+│ ← Gastos                     │
 ├──────────────────────────────┤
-│ nombre · activo              │
-│ nombre · activo              │
-│ nombre · activo              │
-│                              │
-│                         (+)  │
+│ Resumen o búsqueda           │
+│ Lista / formulario           │
+│ Avisos de validación         │
+├──────────────────────────────┤
+│      [ Acción principal ]    │
 └──────────────────────────────┘
 ```
 
-**Estados**
+**Flujo:** registro un gasto y quién lo asume → se descuenta del dueño o del chofer.
 
-| Estado | Qué ve el usuario |
+| Estado | Qué se ve |
 |---|---|
-| Cargando | Indicador breve; la base es local, rara vez se nota |
-| Vacío | Todavía no hay conductores. Tocá «Crear» para empezar. |
-| Con datos | Lista con vehículo asignado |
-| Error | Mensaje «No se pudo guardar/cargar. Intentá de nuevo» con botón de reintento; el error técnico va a la consola |
-| Sin cambios (formularios) | El botón guardar queda deshabilitado hasta que haya cambios válidos |
+| Cargando | Indicador sin bloquear el botón volver |
+| Vacío | Explicación corta y botón para empezar |
+| Éxito | «Guardado correctamente.» |
+| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Regla incumplida | «No se descuenta dos veces el mismo gasto.» |
 
-**Accesibilidad:** cada botón con `accessibilityLabel`, áreas táctiles de 48 px o más, no depender solo del color para indicar estado.
+### HU-04 Deudas y adelantos — `app/deudas-y-adelantos.tsx`
 
-### 2.4 Asignaciones
+**Qué muestra:** Cuenta del chofer.
 
-- **Archivo:** `app/asignaciones.tsx`
-- **Qué muestra:** Historial por vehículo con porcentaje
-- **Acciones:** Asignar, cerrar asignación
-- **Historias relacionadas:** HU-01, HU-02, HU-04 (sugerido por coincidencia de temas; confirmar al construir).
-
-**Bosquejo**
+**Objetivo:** llevar el saldo de cada chofer.
 
 ```
 ┌──────────────────────────────┐
-│ ←  Asignaciones                │
+│ ← Deudas y adelantos         │
 ├──────────────────────────────┤
-│ desde · vehiculo_id          │
-│ desde · vehiculo_id          │
-│ desde · vehiculo_id          │
-│                              │
-│                         (+)  │
+│ Resumen o búsqueda           │
+│ Lista / formulario           │
+│ Avisos de validación         │
+├──────────────────────────────┤
+│      [ Acción principal ]    │
 └──────────────────────────────┘
 ```
 
-**Estados**
+**Flujo:** hay faltante o doy un adelanto → el saldo se acumula hasta pagarse.
 
-| Estado | Qué ve el usuario |
+| Estado | Qué se ve |
 |---|---|
-| Cargando | Indicador breve; la base es local, rara vez se nota |
-| Vacío | Todavía no hay asignaciones. Tocá «Asignar» para empezar. |
-| Con datos | Historial por vehículo con porcentaje |
-| Error | Mensaje «No se pudo guardar/cargar. Intentá de nuevo» con botón de reintento; el error técnico va a la consola |
-| Sin cambios (formularios) | El botón guardar queda deshabilitado hasta que haya cambios válidos |
+| Cargando | Indicador sin bloquear el botón volver |
+| Vacío | Explicación corta y botón para empezar |
+| Éxito | «Guardado correctamente.» |
+| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Regla incumplida | «Un pago no supera la deuda.» |
 
-**Accesibilidad:** cada botón con `accessibilityLabel`, áreas táctiles de 48 px o más, no depender solo del color para indicar estado.
+### HU-05 Comprobante de liquidación — `app/comprobante-liquidacion.tsx`
 
-### 2.5 Nuevo movimiento
+**Qué muestra:** Vista previa y compartir.
 
-- **Archivo:** `app/nuevo-movimiento.tsx`
-- **Qué muestra:** Tipo, vehículo, conductor, categoría, monto, a cargo del conductor, fecha
-- **Acciones:** Guardar
-- **Historias relacionadas:** HU-01, HU-02, HU-03, HU-04, HU-06 (sugerido por coincidencia de temas; confirmar al construir).
-
-**Campos del formulario**
-
-| Campo | Control | Obligatorio | Validación |
-|---|---|---|---|
-| vehiculo id | Selector de vehiculos | Sí | Debe existir en `vehiculos` |
-| conductor id | Selector de conductores | No | Debe existir en `conductores` |
-| tipo | Selector / fichas | Sí | Uno de: `ingreso`, `gasto` |
-| categoria | Selector / fichas | Sí | Uno de: `viajes`, `otros_ingresos`, `combustible`, `mantenimiento`, `repuestos`, `lavado`, `multas`, `documentos`, `otros` |
-| monto | Numérico decimal | Sí | Mayor a 0; Hasta 2 decimales |
-| a cargo conductor | Numérico entero | Sí | Entero mayor o igual a 0 |
-| nota | Texto largo | No | Hasta 280 caracteres |
-| fecha | Fecha | Sí | Fecha real en formato AAAA-MM-DD |
-
-**Bosquejo**
+**Objetivo:** cerrar cuentas sin discusión.
 
 ```
 ┌──────────────────────────────┐
-│ ←  Nuevo movimiento            │
+│ ← Comprobante de liquidación │
 ├──────────────────────────────┤
-│ vehiculo id                  │
-│ [____________________]       │
-│ conductor id                 │
-│ [____________________]       │
-│ tipo                         │
-│ [____________________]       │
-│ categoria                    │
-│ [____________________]       │
-│ monto                        │
-│ [____________________]       │
-│                              │
-│ [        Guardar        ]    │
+│ Resumen o búsqueda           │
+│ Lista / formulario           │
+│ Avisos de validación         │
+├──────────────────────────────┤
+│      [ Acción principal ]    │
 └──────────────────────────────┘
 ```
 
-**Estados**
+**Flujo:** genero la liquidación del período → sale un PDF con entregas, descuentos y saldo.
 
-| Estado | Qué ve el usuario |
+| Estado | Qué se ve |
 |---|---|
-| Cargando | Indicador breve; la base es local, rara vez se nota |
-| Vacío | Todavía no hay movimientos. Tocá «Guardar» para empezar. |
-| Con datos | Tipo, vehículo, conductor, categoría, monto, a cargo del conductor, fecha |
-| Error | Mensaje «No se pudo guardar/cargar. Intentá de nuevo» con botón de reintento; el error técnico va a la consola |
-| Sin cambios (formularios) | El botón guardar queda deshabilitado hasta que haya cambios válidos |
+| Cargando | Indicador sin bloquear el botón volver |
+| Vacío | Explicación corta y botón para empezar |
+| Éxito | «Guardado correctamente.» |
+| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Regla incumplida | «Un período ya liquidado no se vuelve a sumar.» |
 
-**Accesibilidad:** cada botón con `accessibilityLabel`, áreas táctiles de 48 px o más, no depender solo del color para indicar estado.
+### HU-06 Ganancia por vehículo — `app/ganancia-vehiculo.tsx`
 
-### 2.6 Liquidación semanal
+**Qué muestra:** Ranking de vehículos.
 
-- **Archivo:** `app/liquidacion-semanal.tsx`
-- **Qué muestra:** Detalle por conductor y semana
-- **Acciones:** Cerrar, compartir
-- **Historias relacionadas:** HU-01, HU-03, HU-06 (sugerido por coincidencia de temas; confirmar al construir).
-
-**Bosquejo**
+**Objetivo:** decidir qué vehículo conviene.
 
 ```
 ┌──────────────────────────────┐
-│ ←  Liquidación semanal         │
+│ ← Ganancia por vehículo      │
 ├──────────────────────────────┤
-│ nombre · fecha               │
-│ nombre · fecha               │
-│ nombre · fecha               │
-│                              │
-│                         (+)  │
+│ Resumen o búsqueda           │
+│ Lista / formulario           │
+│ Avisos de validación         │
+├──────────────────────────────┤
+│      [ Acción principal ]    │
 └──────────────────────────────┘
 ```
 
-**Estados**
+**Flujo:** abro el reporte mensual → ganancia es entregas menos gastos del dueño.
 
-| Estado | Qué ve el usuario |
+| Estado | Qué se ve |
 |---|---|
-| Cargando | Indicador breve; la base es local, rara vez se nota |
-| Vacío | Todavía no hay información para mostrar. |
-| Con datos | Detalle por conductor y semana |
-| Error | Mensaje «No se pudo guardar/cargar. Intentá de nuevo» con botón de reintento; el error técnico va a la consola |
-| Sin cambios (formularios) | El botón guardar queda deshabilitado hasta que haya cambios válidos |
+| Cargando | Indicador sin bloquear el botón volver |
+| Vacío | Explicación corta y botón para empezar |
+| Éxito | «Guardado correctamente.» |
+| Error | «No se pudo guardar. Intentá de nuevo.» |
+| Regla incumplida | «Un vehículo sin movimientos muestra cero.» |
 
-**Accesibilidad:** cada botón con `accessibilityLabel`, áreas táctiles de 48 px o más, no depender solo del color para indicar estado.
-
-### 2.7 Rentabilidad
-
-- **Archivo:** `app/rentabilidad.tsx`
-- **Qué muestra:** Ranking de vehículos por período
-- **Acciones:** Cambiar período, exportar
-- **Historias relacionadas:** HU-01, HU-02, HU-04, HU-06 (sugerido por coincidencia de temas; confirmar al construir).
-
-**Bosquejo**
-
-```
-┌──────────────────────────────┐
-│ ←  Rentabilidad                │
-├──────────────────────────────┤
-│ nombre · fecha               │
-│ nombre · fecha               │
-│ nombre · fecha               │
-│                              │
-│                         (+)  │
-└──────────────────────────────┘
-```
-
-**Estados**
-
-| Estado | Qué ve el usuario |
-|---|---|
-| Cargando | Indicador breve; la base es local, rara vez se nota |
-| Vacío | Todavía no hay información para mostrar. |
-| Con datos | Ranking de vehículos por período |
-| Error | Mensaje «No se pudo guardar/cargar. Intentá de nuevo» con botón de reintento; el error técnico va a la consola |
-| Sin cambios (formularios) | El botón guardar queda deshabilitado hasta que haya cambios válidos |
-
-**Accesibilidad:** cada botón con `accessibilityLabel`, áreas táctiles de 48 px o más, no depender solo del color para indicar estado.
-
-## 3. Flujos principales
-
-**HU-01 — Registrar vehículos y conductores**
-
-```
-lo asigno a un conductor con 50%  →  queda vigente la asignación con su porcentaje
-```
-
-**HU-02 — Registrar ingresos y gastos**
-
-```
-lo registro con la categoría y el vehículo  →  aparece en el historial del vehículo
-```
-
-**HU-03 — Liquidación semanal por conductor**
-
-```
-genero la liquidación  →  el total es 850 Bs y se muestra el detalle
-```
-
-**HU-04 — Rentabilidad por vehículo**
-
-```
-abro Rentabilidad  →  veo cada vehículo con ingresos, gastos, resultado y margen ordenados de mayor a menor
-```
-
-**HU-05 — Recordatorios de mantenimiento y documentos**
-
-```
-llega la fecha del aviso  →  recibo una notificación local con el vehículo
-```
-
-**HU-06 — Exportar para contabilidad**
-
-```
-toco «Exportar CSV»  →  se genera un archivo con una fila por movimiento y sus categorías
-```
