@@ -1,0 +1,24 @@
+{
+  "expo": {
+    "name": "AutoCuenta",
+    "slug": "autocuenta",
+    "scheme": "autocuenta",
+    "version": "0.1.0",
+    "orientation": "portrait",
+    "userInterfaceStyle": "automatic",
+    "newArchEnabled": true,
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "com.luiss2080.autocuenta"
+    },
+    "android": {
+      "package": "com.luiss2080.autocuenta"
+    },
+    "plugins": [
+      "expo-router"
+    ],
+    "experiments": {
+      "typedRoutes": true
+    }
+  }
+}
