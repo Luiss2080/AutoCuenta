@@ -23,7 +23,8 @@ export default function Asignar() {
   const params = useLocalSearchParams<{ vehiculo?: string; chofer?: string }>();
   const [vehiculos, setVehiculos] = useState<VehiculoResumen[] | null>(null);
   const [choferes, setChoferes] = useState<ChoferResumen[] | null>(null);
-  const [vehiculoId, setVehiculoId] = useState<number | null>(params.vehiculo ? Number(params.vehiculo) : null);
+  const vehiculoInicial = params.vehiculo ? Number(params.vehiculo) : null;
+  const [vehiculoId, setVehiculoId] = useState<number | null>(vehiculoInicial);
   const [choferId, setChoferId] = useState<number | null>(params.chofer ? Number(params.chofer) : null);
   const [turno, setTurno] = useState<Turno>('completo');
   const [modalidad, setModalidad] = useState<Modalidad>('cuota');
@@ -37,17 +38,16 @@ export default function Asignar() {
   useEffect(() => {
     void Promise.all([listarVehiculos(db, hoy, `${hoy.slice(0, 7)}-01`), listarChoferes(db, hoy)]).then(([v, c]) => {
       setVehiculos(v.filter((x) => x.activo));
+      // Si se llega desde la ficha del vehículo, se propone su cuota.
+      const elegido = v.find((x) => x.id === vehiculoInicial);
+      if (elegido) setCuota((c) => c || montoParaCampo(elegido.cuota));
       setChoferes(c.filter((x) => x.activo));
     });
-  }, [db, hoy]);
+  }, [db, hoy, vehiculoInicial]);
 
   const vehiculo = vehiculos?.find((v) => v.id === vehiculoId) ?? null;
   const chofer = choferes?.find((c) => c.id === choferId) ?? null;
 
-  // La cuota del vehículo se propone al elegirlo.
-  useEffect(() => {
-    if (vehiculo && !cuota) setCuota(montoParaCampo(vehiculo.cuota));
-  }, [vehiculo, cuota]);
 
   const volver = () => (router.canGoBack() ? router.back() : router.replace('/vehiculos-y-choferes'));
 
