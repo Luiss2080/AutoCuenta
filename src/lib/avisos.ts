@@ -53,7 +53,9 @@ export function generarAvisos(d: DatosAvisos): AvisoFlota[] {
   for (const v of d.vencimientos) {
     const dias = diasEntre(d.hoy, v.fecha);
     if (dias > DIAS_AVISO_VENCIMIENTO) continue;
-    const titulo = dias < 0 ? `Venció el ${v.que} de ${v.placa}` : dias === 0 ? `Hoy vence el ${v.que} de ${v.placa}` : `El ${v.que} de ${v.placa} vence en ${dias} ${dias === 1 ? 'día' : 'días'}`;
+    const art = v.que === 'seguro' ? 'el' : 'la'; // «el seguro», «la revisión técnica»
+    const titulo =
+      dias < 0 ? `Venció ${art} ${v.que} de ${v.placa}` : dias === 0 ? `Hoy vence ${art} ${v.que} de ${v.placa}` : `${art === 'el' ? 'El' : 'La'} ${v.que} de ${v.placa} vence en ${dias} ${dias === 1 ? 'día' : 'días'}`;
     lista.push({ clave: `venc:${v.id}:${v.que}:${v.fecha}`, tipo: 'vencimiento', titulo, detalle: `Fecha: ${fechaCorta(v.fecha)}`, ruta: `/detalle/${v.id}`, urgente: dias <= 7 });
   }
   return lista.sort((a, b) => Number(b.urgente) - Number(a.urgente));

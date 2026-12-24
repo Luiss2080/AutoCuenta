@@ -21,6 +21,10 @@ describe('avisos de la flota', () => {
     expect(a[0].urgente).toBe(true);
     expect(a.find((x) => x.tipo === 'vencimiento')?.titulo).toBe('El seguro de 111AAA vence en 4 días');
   });
+  it('usa el artículo correcto en los vencimientos', () => {
+    const a = generarAvisos({ ...base, vencimientos: [{ id: 1, placa: '111AAA', que: 'revisión técnica', fecha: '2026-12-21' }] });
+    expect(a[0].titulo).toBe('Venció la revisión técnica de 111AAA');
+  });
 });
 
 describe('teléfono y WhatsApp', () => {
