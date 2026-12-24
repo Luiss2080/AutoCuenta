@@ -32,7 +32,7 @@ export default function ComprobanteLiquidacion() {
   const [desde, setDesde] = useState<string | null>(sumarDias(hoy, -6));
   const [hasta, setHasta] = useState<string | null>(hoy);
   const [turno, setTurno] = useState<string>('todos');
-  const [vista, setVista] = useState<VistaPrevia | null>(null);
+  const [resultado, setResultado] = useState<{ clave: string; v: VistaPrevia } | null>(null);
   const [cerrando, setCerrando] = useState(false);
 
   useEffect(() => {
@@ -42,15 +42,17 @@ export default function ComprobanteLiquidacion() {
   const rango = periodo === 'otro' ? { desde: desde ?? hoy, hasta: hasta ?? hoy } : rangoPeriodo(periodo, hoy);
   const errorRango = periodo === 'otro' ? validarRango(rango.desde, rango.hasta, hoy) : null;
 
+  // La vista previa vale solo para el chofer, el período y el turno con que se pidió.
+  const clave = `${choferId}|${rango.desde}|${rango.hasta}|${turno}`;
+  const vista = !errorRango && resultado?.clave === clave ? resultado.v : null;
   useEffect(() => {
-    setVista(null);
     if (!choferId || errorRango) return;
     let vigente = true;
-    void vistaPrevia(db, choferId, rango.desde, rango.hasta, turno).then((v) => vigente && setVista(v));
+    void vistaPrevia(db, choferId, rango.desde, rango.hasta, turno).then((v) => vigente && setResultado({ clave, v }));
     return () => {
       vigente = false;
     };
-  }, [db, choferId, rango.desde, rango.hasta, turno, errorRango]);
+  }, [db, choferId, rango.desde, rango.hasta, turno, errorRango, clave]);
 
   const chofer = choferes?.find((c) => c.id === choferId) ?? null;
   const vacia = vista && !vista.entregas.length && !vista.descuentos.length && !vista.saldos.length;
