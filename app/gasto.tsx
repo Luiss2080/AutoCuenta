@@ -139,7 +139,7 @@ export default function RegistrarGasto() {
                       accessibilityRole="radio"
                       accessibilityState={{ checked: categoria === c.valor }}
                       accessibilityLabel={c.texto}
-                      className={`w-[92px] items-center gap-[2px] rounded-tarjeta border-2 p-s ${categoria === c.valor ? 'border-marca bg-marca-suave' : 'border-linea bg-superficie'}`}
+                      className={`w-[31.5%] items-center gap-[2px] rounded-tarjeta border-2 p-s ${categoria === c.valor ? 'border-marca bg-marca-suave' : 'border-linea bg-superficie'}`}
                     >
                       <Image source={imagenCategoria(c.valor)} style={{ width: 44, height: 44 }} resizeMode="contain" accessibilityIgnoresInvertColors />
                       <Text className={`text-center text-[11.5px] font-extra ${categoria === c.valor ? 'text-acento' : 'text-tinta'}`} numberOfLines={2}>
