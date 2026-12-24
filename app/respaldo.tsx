@@ -104,6 +104,13 @@ export default function Respaldo() {
       </Aparece>
       <Aparece indice={2}>
         <Hoja relleno={espacios.l} className="gap-m">
+          <TituloSeccion titulo="Exportar a planilla" subtitulo="CSV para abrir en Excel o en la hoja de cálculo del teléfono" />
+          <BotonDegradado texto="Ganancia por vehículo (CSV)" icono="podium-outline" variante="contorno" onPress={() => router.push('/ganancia-vehiculo')} />
+          <BotonDegradado texto="Historial de movimientos (CSV)" icono="time-outline" variante="contorno" onPress={() => router.push('/historial')} />
+        </Hoja>
+      </Aparece>
+      <Aparece indice={3}>
+        <Hoja relleno={espacios.l} className="gap-m">
           <TituloSeccion titulo="Borrar datos" subtitulo="Si dejas de usar la app o la pasas a otra persona" />
           <BotonDegradado texto="Vaciar la flota" icono="trash-outline" variante="peligro" onPress={vaciar} />
         </Hoja>
