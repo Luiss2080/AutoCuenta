@@ -39,3 +39,10 @@ export async function cambiarEstadoReclamo(db: SQLiteDatabase, id: number, estad
 export async function borrarReclamo(db: SQLiteDatabase, id: number): Promise<void> {
   await db.runAsync('DELETE FROM reclamos WHERE id = ?', id);
 }
+
+/** Privacidad: borra vehículos, choferes y todos sus movimientos. Los ajustes y las cuentas se quedan. */
+export async function vaciarFlota(db: SQLiteDatabase): Promise<void> {
+  await db.withTransactionAsync(async () => {
+    for (const t of ['entregas', 'saldos', 'movimientos', 'liquidaciones', 'asignaciones', 'conductores', 'vehiculos', 'avisos_leidos', 'reclamos']) await db.runAsync(`DELETE FROM ${t}`);
+  });
+}
