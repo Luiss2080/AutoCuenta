@@ -13,17 +13,17 @@ Liquidación diaria del chofer, deudas pendientes y ganancia real por vehículo.
 
 ## Fase 1. Completar la base
 - [ ] Probar la base en un teléfono
-- [ ] Editar y borrar registros
+- [x] Editar y borrar registros
 
 ## Fase 2. Núcleo de la propuesta
-- [ ] Vehículos y choferes
-- [ ] Entrega diaria
-- [ ] Gastos
+- [x] Vehículos y choferes
+- [x] Entrega diaria
+- [x] Gastos
 
 ## Fase 3. Diferenciador
-- [ ] Deudas y adelantos
-- [ ] Comprobante de liquidación
-- [ ] Ganancia por vehículo
+- [x] Deudas y adelantos
+- [x] Comprobante de liquidación
+- [x] Ganancia por vehículo
 
 ## Fase 4. Piloto y lanzamiento
 - [ ] Piloto con 1 a 3 clientes

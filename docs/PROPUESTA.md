@@ -38,48 +38,48 @@
 
 **Fase:** 2 — Núcleo de la propuesta. **Estimación:** 3 días.
 
-- [ ] Dado que uso la app, cuando asigno un chofer a un vehículo, entonces queda el historial de asignaciones.
-- [ ] Caso borde: Un vehículo no tiene dos choferes a la vez.
+- [x] Dado que uso la app, cuando asigno un chofer a un vehículo, entonces queda el historial de asignaciones.
+- [x] Caso borde: Un vehículo no tiene dos choferes a la vez.
 
 ### HU-02 — Entrega diaria
 **Como** dueño de los vehículos **quiero** entrega diaria **para** controlar lo que entrega cada chofer.
 
 **Fase:** 2 — Núcleo de la propuesta. **Estimación:** 2 días.
 
-- [ ] Dado que uso la app, cuando registro la entrega del día, entonces veo la diferencia con lo pactado.
-- [ ] Caso borde: Un día libre se marca y no genera deuda.
+- [x] Dado que uso la app, cuando registro la entrega del día, entonces veo la diferencia con lo pactado.
+- [x] Caso borde: Un día libre se marca y no genera deuda.
 
 ### HU-03 — Gastos
 **Como** dueño de los vehículos **quiero** gastos **para** repartir bien los costos.
 
 **Fase:** 2 — Núcleo de la propuesta. **Estimación:** 2 días.
 
-- [ ] Dado que uso la app, cuando registro un gasto y quién lo asume, entonces se descuenta del dueño o del chofer.
-- [ ] Caso borde: No se descuenta dos veces el mismo gasto.
+- [x] Dado que uso la app, cuando registro un gasto y quién lo asume, entonces se descuenta del dueño o del chofer.
+- [x] Caso borde: No se descuenta dos veces el mismo gasto.
 
 ### HU-04 — Deudas y adelantos
 **Como** dueño de los vehículos **quiero** deudas y adelantos **para** llevar el saldo de cada chofer.
 
 **Fase:** 3 — Diferenciador. **Estimación:** 3 días.
 
-- [ ] Dado que uso la app, cuando hay faltante o doy un adelanto, entonces el saldo se acumula hasta pagarse.
-- [ ] Caso borde: Un pago no supera la deuda.
+- [x] Dado que uso la app, cuando hay faltante o doy un adelanto, entonces el saldo se acumula hasta pagarse.
+- [x] Caso borde: Un pago no supera la deuda.
 
 ### HU-05 — Comprobante de liquidación
 **Como** dueño de los vehículos **quiero** comprobante de liquidación **para** cerrar cuentas sin discusión.
 
 **Fase:** 3 — Diferenciador. **Estimación:** 3 días.
 
-- [ ] Dado que uso la app, cuando genero la liquidación del período, entonces sale un PDF con entregas, descuentos y saldo.
-- [ ] Caso borde: Un período ya liquidado no se vuelve a sumar.
+- [x] Dado que uso la app, cuando genero la liquidación del período, entonces sale un PDF con entregas, descuentos y saldo.
+- [x] Caso borde: Un período ya liquidado no se vuelve a sumar.
 
 ### HU-06 — Ganancia por vehículo
 **Como** dueño de los vehículos **quiero** ganancia por vehículo **para** decidir qué vehículo conviene.
 
 **Fase:** 3 — Diferenciador. **Estimación:** 2 días.
 
-- [ ] Dado que uso la app, cuando abro el reporte mensual, entonces ganancia es entregas menos gastos del dueño.
-- [ ] Caso borde: Un vehículo sin movimientos muestra cero.
+- [x] Dado que uso la app, cuando abro el reporte mensual, entonces ganancia es entregas menos gastos del dueño.
+- [x] Caso borde: Un vehículo sin movimientos muestra cero.
 
 ## 5. Pantallas
 | Historia | Pantalla |
@@ -92,7 +92,7 @@
 | HU-06 | Ranking de vehículos |
 
 ## 6. Datos sugeridos
-Se agregan como migraciones nuevas sobre `src/db/schema.ts`; revisá las tablas existentes antes de crear otra con el mismo nombre.
+Se agregan como migraciones nuevas sobre `src/db/schema.ts`; revisa las tablas existentes antes de crear otra con el mismo nombre.
 
 | Historia | Tablas y campos |
 |---|---|
@@ -124,6 +124,6 @@ Guardar solo los datos necesarios, pedir consentimiento antes de usar datos de t
 | Un permiso denegado bloquea el uso | Toda función con cámara o ubicación tiene alternativa manual |
 
 ## 11. Criterios para lanzar
-- [ ] Todas las historias aceptadas.
-- [ ] Respaldo y restauración probados.
+- [x] Todas las historias aceptadas.
+- [x] Respaldo y restauración probados.
 - [ ] Piloto de dos semanas sin errores que impidan trabajar.
