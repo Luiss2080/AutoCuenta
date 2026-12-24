@@ -24,6 +24,11 @@ la navegación (`Stack.Protected` en `app/_layout.tsx`) y en `src/lib/roles.ts`,
 | 12 | Privacidad | No se podían borrar los datos personales (SPEC §8). | Media | Respaldo → «Vaciar la flota» (`vaciarFlota`, `extras.test.ts`) con confirmación. |
 | 13 | Rendimiento | Listas de 1.000 entregas. | — | Historial por páginas de 40 con «Ver más»; resumen y ranking en SQL. `volumen.test.ts` con 1.000 entregas. |
 | 14 | Consistencia | Archivos largos. | Baja | Ningún `.ts`/`.tsx` de `app/` y `src/` pasa de 300 líneas; piezas en `src/components/{inicio,flota,chofer,entrega,liquidacion}`. |
+| 16 | Textos | En Avisos salía «Venció el revisión técnica». | Baja | Artículo según el vencimiento (`src/lib/avisos.ts`, prueba en `avisos.test.ts`). |
+| 17 | Pantallas | En Nuevo gasto «Mantenimiento» se cortaba en dos líneas y la grilla dejaba un hueco a la derecha. | Baja | Las categorías ocupan un tercio del ancho cada una. |
+| 18 | Pantallas | En la cuenta del chofer el botón «Adelanto o pago» se cortaba en el celular. | Baja | Texto «Pagos» (abre adelanto, deuda o pago). |
+| 19 | Datos | El historial mostraba las fechas de la liquidación en ISO (RB-03). | Baja | `FilaEvento` las muestra en formato local. |
+| 20 | Pantallas | Abrir `entrega` sin asignación dejaba un texto suelto sin salida. | Baja | Aviso ilustrado con «Ir a la entrega del día». |
 | 15 | Textos | En tú, sin emojis, íconos vectoriales; «Síguenos en redes» con los íconos reales y aviso «Muy pronto» porque todavía no hay páginas. | — | Revisado con búsqueda en el código. |
 
 Comparación con CrucePass (`C:\laragon\www\CrucePass\docs\capturas\app\`): misma hoja blanca montada sobre la
@@ -129,5 +134,6 @@ usuario). Nota sobre nombres: los documentos hablan de `choferes` y `gastos`; se
 - Las redes del pie del login no tienen páginas todavía: muestran «Muy pronto» hasta que el usuario dé las direcciones.
 
 ## 4. Verificación
-`npx tsc --noEmit`, `npx expo lint` y `npm test` sin errores (ver el reporte de la entrega). Capturas en
-`docs/capturas/` de los tres roles, claro y oscuro, celular y tablet.
+`npx tsc --noEmit`, `npx expo lint` y `npm test` sin errores. Capturas en `docs/capturas/` (dueño, encargada,
+chofer y flota vacía; claro y oscuro; celular 412×915 y tablet 820×1180), tomadas sobre la exportación web de la
+app, porque el servidor de desarrollo de Metro no llegó a iniciar el vigilante de archivos en esta máquina.
