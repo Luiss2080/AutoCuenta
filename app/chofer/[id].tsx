@@ -116,7 +116,7 @@ export default function CuentaDelChofer() {
       </Aparece>
       {puede('registrar') ? (
         <Aparece indice={1} className="flex-row gap-m">
-          <BotonDegradado className="flex-1" variante="contorno" texto="Adelanto o pago" icono="wallet-outline" onPress={() => router.push({ pathname: '/saldo', params: { chofer: String(c.id) } })} />
+          <BotonDegradado className="flex-1" variante="contorno" texto="Pagos" icono="wallet-outline" onPress={() => router.push({ pathname: '/saldo', params: { chofer: String(c.id) } })} />
           {puede('liquidar') ? <BotonDegradado className="flex-1" texto="Liquidar" icono="document-attach-outline" onPress={() => router.push({ pathname: '/comprobante-liquidacion', params: { chofer: String(c.id) } })} /> : null}
         </Aparece>
       ) : null}
