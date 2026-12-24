@@ -2,8 +2,9 @@ import { Ionicons } from '@expo/vector-icons';
 import { View } from 'react-native';
 
 import type { Evento, TipoEvento } from '../db/historial';
-import { textoSaldoFinal } from '../lib/liquidacion';
+import { fechaCorta } from '../lib/fechas';
 import { formatearMonto } from '../lib/format';
+import { textoSaldoFinal } from '../lib/liquidacion';
 import { nombreCategoria } from '../ui/categorias';
 import { usePaleta, type Paleta } from '../ui/paleta';
 import { Text } from './Texto';
@@ -23,6 +24,7 @@ const ESTILOS: Record<TipoEvento, Estilo> = {
 
 /** «combustible · a cargo del dueño» → «Combustible · a cargo del dueño». */
 function detalleLegible(e: Evento): string {
+  if (e.tipo === 'liquidacion') return e.detalle.replace(/(\d{4}-\d{2}-\d{2}) al (\d{4}-\d{2}-\d{2})/, (_, d: string, h: string) => `${fechaCorta(d)} al ${fechaCorta(h)}`);
   if (e.tipo !== 'gasto') return e.detalle;
   const [cat, ...resto] = e.detalle.split(' · ');
   return [nombreCategoria(cat), ...resto].join(' · ');
