@@ -6,14 +6,14 @@ import { Image, KeyboardAvoidingView, Platform, View } from 'react-native';
 
 import { useSesion } from '../src/auth';
 import { Text } from '../src/components/Texto';
-import { Aparece, BotonDegradado, Campo, Cargando, EncabezadoApp, Hoja, Interruptor, Pantalla, Pulsa, TituloSeccion, useDialogos } from '../src/components/ui';
+import { Aparece, Aviso, BotonDegradado, Campo, Cargando, EncabezadoApp, Hoja, Interruptor, Pantalla, Pulsa, TituloSeccion, useDialogos } from '../src/components/ui';
 import { obtenerAsignacion, type Asignacion } from '../src/db/asignaciones';
 import { borrarEntrega, guardarEntrega, obtenerEntrega, type Entrega } from '../src/db/entregas';
 import { pactadoDe, validarEntrega, type ErroresEntrega } from '../src/lib/entrega';
 import { tituloDia } from '../src/lib/fechas';
 import { formatearMonto, hoyISO, leerMonto, montoParaCampo } from '../src/lib/format';
 import { MENSAJES, nombreTurno } from '../src/lib/flota';
-import { imagenTipo } from '../src/ui/imagenes';
+import { imagenes, imagenTipo } from '../src/ui/imagenes';
 import { usePaleta } from '../src/ui/paleta';
 import { espacios } from '../src/ui/tokens';
 
@@ -51,7 +51,7 @@ export default function RegistrarEntrega() {
   }, [db, params.asignacion, fecha]);
 
   const volver = () => (router.canGoBack() ? router.back() : router.replace('/entrega-diaria'));
-  if (!a) return <Pantalla encabezado={<EncabezadoApp titulo="Entrega" onAtras={volver} />}>{a === undefined ? <Cargando filas={2} /> : <Text className="text-gris">La asignación ya no existe.</Text>}</Pantalla>;
+  if (!a) return <Pantalla encabezado={<EncabezadoApp titulo="Entrega" onAtras={volver} />}>{a === undefined ? <Cargando filas={2} /> : <Aviso titulo="Elige un chofer del día" mensaje="Esta asignación ya no existe. Abre la entrega del día y toca al chofer." imagen={imagenes.vacios.entregas} accion="Ir a la entrega del día" iconoAccion="calendar" onAccion={() => router.replace('/entrega-diaria')} />}</Pantalla>;
 
   const bloqueada = !!previa?.liquidacion_id;
   const porcentaje = a.modalidad === 'porcentaje';
