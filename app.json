@@ -2,23 +2,52 @@
   "expo": {
     "name": "AutoCuenta",
     "slug": "autocuenta",
+    "description": "Ingresos y gastos por vehículo y chofer: entrega diaria o por turno, adelantos, liquidación con comprobante y ganancia real por vehículo, sin conexión.",
     "scheme": "autocuenta",
     "version": "0.1.0",
     "orientation": "portrait",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
+    "icon": "./assets/images/marca/icon.png",
     "ios": {
-      "supportsTablet": false,
+      "supportsTablet": true,
       "bundleIdentifier": "com.luiss2080.autocuenta"
     },
     "android": {
-      "package": "com.luiss2080.autocuenta"
+      "package": "com.luiss2080.autocuenta",
+      "adaptiveIcon": {
+        "foregroundImage": "./assets/images/marca/adaptive-icon.png",
+        "backgroundColor": "#A16207"
+      }
     },
     "plugins": [
-      "expo-router"
+      "expo-router",
+      [
+        "expo-splash-screen",
+        {
+          "image": "./assets/images/marca/splash.png",
+          "resizeMode": "cover",
+          "backgroundColor": "#CA8A04"
+        }
+      ],
+      "expo-font",
+      "expo-sqlite",
+      [
+        "expo-notifications",
+        {
+          "color": "#A16207"
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true
+    },
+    "web": {
+      "bundler": "metro",
+      "favicon": "./assets/images/marca/favicon.png",
+      "name": "AutoCuenta",
+      "themeColor": "#A16207",
+      "backgroundColor": "#F5F5F4"
     }
   }
 }
