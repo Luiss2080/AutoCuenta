@@ -29,11 +29,26 @@ export type FiltroGastos = { vehiculoId?: number | null; categoria?: string | nu
 export function listarGastos(db: SQLiteDatabase, f: FiltroGastos = {}): Promise<Gasto[]> {
   const donde = ["m.tipo = 'gasto'"];
   const args: (string | number)[] = [];
-  if (f.vehiculoId) (donde.push('m.vehiculo_id = ?'), args.push(f.vehiculoId));
-  if (f.categoria) (donde.push('m.categoria = ?'), args.push(f.categoria));
-  if (f.asume) (donde.push('m.a_cargo_conductor = ?'), args.push(f.asume === 'chofer' ? 1 : 0));
-  if (f.desde) (donde.push('m.fecha >= ?'), args.push(f.desde));
-  if (f.hasta) (donde.push('m.fecha <= ?'), args.push(f.hasta));
+  if (f.vehiculoId) {
+    donde.push('m.vehiculo_id = ?');
+    args.push(f.vehiculoId);
+  }
+  if (f.categoria) {
+    donde.push('m.categoria = ?');
+    args.push(f.categoria);
+  }
+  if (f.asume) {
+    donde.push('m.a_cargo_conductor = ?');
+    args.push(f.asume === 'chofer' ? 1 : 0);
+  }
+  if (f.desde) {
+    donde.push('m.fecha >= ?');
+    args.push(f.desde);
+  }
+  if (f.hasta) {
+    donde.push('m.fecha <= ?');
+    args.push(f.hasta);
+  }
   if (f.texto?.trim()) {
     donde.push("(v.placa LIKE ? ESCAPE '\\' OR m.nota LIKE ? ESCAPE '\\' OR m.comprobante LIKE ? ESCAPE '\\' OR c.nombre LIKE ? ESCAPE '\\')");
     const p = patron(f.texto);

@@ -1,5 +1,4 @@
-import { listarChoferes } from '../choferes';
-import { guardarChofer } from '../choferes';
+import { guardarChofer, listarChoferes } from '../choferes';
 import { guardarVehiculo, listarVehiculos } from '../vehiculos';
 import { baseEnMemoria } from '../pruebas/memoria';
 
