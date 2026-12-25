@@ -123,8 +123,8 @@ export function Dona({ porciones, tamano = 168, grosor = 22, centro, subtitulo }
             : null}
         </G>
       </Svg>
-      <View className="absolute items-center px-l">
-        <Text className="font-extra text-[20px] text-tinta" numberOfLines={1} adjustsFontSizeToFit>
+      <View className="absolute items-center" style={{ width: tamano - grosor * 2 - 12 }}>
+        <Text className={`font-extra text-tinta ${centro.length > 9 ? 'text-[15px]' : 'text-[20px]'}`} numberOfLines={1} adjustsFontSizeToFit>
           {centro}
         </Text>
         {subtitulo ? <Text className="text-[12px] text-gris">{subtitulo}</Text> : null}
