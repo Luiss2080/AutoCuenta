@@ -78,7 +78,7 @@ export default function Reclamos() {
   }
 
   function compartir(r: Reclamo) {
-    void Share.share({ message: `AutoCuenta · ${r.tema}\n${r.detalle}\nEstado: ${ESTADO[r.estado].texto} (desde el ${fechaAmigable(r.actualizado_en.slice(0, 10))})` }).catch(() => undefined);
+    void Share.share({ message: `AutoCuenta · ${r.tema}\n${r.detalle}\nEstado: ${ESTADO[r.estado].texto} (desde el ${fechaAmigable(hoyISO(new Date(r.actualizado_en)))})` }).catch(() => undefined);
   }
 
   function menu(r: Reclamo) {
@@ -141,7 +141,7 @@ export default function Reclamos() {
                 <Seguimiento estado={r.estado} />
                 <View className="flex-row items-center justify-between">
                   <Text className="text-[12px] text-gris">
-                    Creado {fechaAmigable(r.creado_en.slice(0, 10), hoy)} · actualizado {fechaAmigable(r.actualizado_en.slice(0, 10), hoy)}
+                    Creado {fechaAmigable(hoyISO(new Date(r.creado_en)), hoy)} · actualizado {fechaAmigable(hoyISO(new Date(r.actualizado_en)), hoy)}
                   </Text>
                   <Ionicons name="ellipsis-horizontal" size={18} color={pal.gris} />
                 </View>
