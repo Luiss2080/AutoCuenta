@@ -137,3 +137,23 @@ usuario). Nota sobre nombres: los documentos hablan de `choferes` y `gastos`; se
 `npx tsc --noEmit`, `npx expo lint` y `npm test` sin errores. Capturas en `docs/capturas/` (dueño, encargada,
 chofer y flota vacía; claro y oscuro; celular 412×915 y tablet 820×1180), tomadas sobre la exportación web de la
 app, porque el servidor de desarrollo de Metro no llegó a iniciar el vigilante de archivos en esta máquina.
+
+## Revisión final BRIEF7 (24/12/2026)
+
+Recorrido en Expo web (puerto 8091) en celular 412×915 y tablet 820×1180, claro y oscuro, con las cuatro cuentas
+(Marco dueño, Lucía encargada, Juan chofer, Carla flota vacía), comparando con las capturas de CrucePass.
+
+- **Login:** cabecera con imagen, tarjeta superpuesta, campos con ícono, botón con degradado, «Acceso rápido de
+  prueba» que solo rellena y «Síguenos en redes» con íconos reales. Nombre y eslogan propios. Sin hallazgos.
+- **Inicio y menú:** 23 rutas recorridas sin errores de consola ni desbordes; barra inferior con el botón central
+  Entrega (el chofer tiene su propia barra de cuatro pestañas); estados vacíos ilustrados con Carla.
+- **Acciones reales probadas:** crear vehículo (aparece en «Tu flota» y en el ranking), crear reclamo (aparece en la
+  lista) y exportar la ganancia del mes en CSV (se descarga `ganancia-2026-12.csv`).
+- **Corregido:**
+  - «Ganancia por vehículo» titulaba «Diciembre De 2026» (la clase `capitalize` subía el «de»): ahora «Diciembre de 2026».
+  - Reclamos: el día de creación y de cambio salía de la marca en UTC; de noche mostraba el día siguiente
+    («vie 25 dic» el jueves 24). Ahora usa la fecha local y dice «Hoy».
+  - Estadísticas: el total del centro de la dona («Bs 15.699,25») se salía del anillo; ahora el texto tiene el ancho
+    del hueco y baja de tamaño si es largo.
+  - Inicio en tablet: los siete accesos rápidos dejaban «Historial» solo en una segunda fila; ahora caben en una.
+- **Verificación:** `tsc --noEmit` sin errores; `npm test` 18 suites y 87 pruebas en verde.
