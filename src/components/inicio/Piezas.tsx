@@ -30,7 +30,7 @@ export function AccesosInicio({ dueno, esTablet }: { dueno: boolean; esTablet: b
     return (
       <View className="flex-row flex-wrap gap-m">
         {lista.map((a) => (
-          <View key={a.titulo} className="min-w-[120px] flex-1">
+          <View key={a.titulo} className="min-w-[96px] flex-1">
             <AccesoRapido icono={a.icono} titulo={a.titulo} detalle={a.detalle} onPress={() => router.push(a.ruta)} />
           </View>
         ))}
