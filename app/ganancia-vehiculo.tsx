@@ -69,8 +69,8 @@ export default function GananciaVehiculo() {
             <Pulsa onPress={() => setMes(sumarMeses(mes, -1))} accessibilityLabel="Mes anterior" className="h-11 w-11 items-center justify-center rounded-pildora bg-marca-suave">
               <Ionicons name="chevron-back" size={22} color={pal.acento} />
             </Pulsa>
-            <Text className="font-extra text-[18px] capitalize text-tinta" accessibilityRole="header">
-              {nombreMes(mes)}
+            <Text className="font-extra text-[18px] text-tinta" accessibilityRole="header">
+              {nombreMes(mes).charAt(0).toUpperCase() + nombreMes(mes).slice(1)}
             </Text>
             <Pulsa onPress={() => setMes(sumarMeses(mes, 1))} disabled={mes >= actual} accessibilityLabel="Mes siguiente" className={`h-11 w-11 items-center justify-center rounded-pildora bg-marca-suave ${mes >= actual ? 'opacity-40' : ''}`}>
               <Ionicons name="chevron-forward" size={22} color={pal.acento} />
