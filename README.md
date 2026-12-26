@@ -1,32 +1,66 @@
 <div align="center">
-
-<img src="docs/assets/logo.svg" alt="AutoCuenta" width="96" height="96"/>
-
-# AutoCuenta
-
-**Liquidación diaria del chofer, deudas pendientes y ganancia real por vehículo.**
-
-<p>
-<img src="https://img.shields.io/badge/Expo-000020?style=for-the-badge&logo=expo" alt="Expo"/>
-<img src="https://img.shields.io/badge/React_Native-20232A?style=for-the-badge&logo=react" alt="React_Native"/>
-<img src="https://img.shields.io/badge/TypeScript-3178C6?style=for-the-badge&logo=typescript" alt="TypeScript"/>
-<img src="https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite" alt="SQLite"/>
-<img src="https://img.shields.io/badge/Licencia-MIT-green?style=for-the-badge" alt="Licencia-MIT"/>
-</p>
-
-[Propuesta](#propuesta) · [Características](#características) · [Stack](#stack) · [Estructura](#estructura) · [Configuración](#configuración) · [Pruebas](#pruebas) · [Contribuir](#contribuir) · [Licencia](#licencia)
-
+  <img src="docs/assets/logo.svg" width="96" alt="Logo de AutoCuenta" />
+  <h1>AutoCuenta</h1>
+  <p><b>Liquidación diaria del chofer, deudas pendientes y ganancia real por vehículo.</b></p>
+  <img src="https://img.shields.io/badge/estado-en%20desarrollo-orange?style=for-the-badge" alt="estado en desarrollo" />
+  <img src="https://img.shields.io/badge/Expo-58-000020?style=for-the-badge&logo=expo&logoColor=white" alt="Expo 58" />
+  <img src="https://img.shields.io/badge/React%20Native-0.88-20232A?style=for-the-badge&logo=react&logoColor=61DAFB" alt="React Native 0.88" />
+  <img src="https://img.shields.io/badge/TypeScript-6-3178C6?style=for-the-badge&logo=typescript&logoColor=white" alt="TypeScript 6" />
+  <img src="https://img.shields.io/badge/NativeWind-4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white" alt="NativeWind 4" />
+  <img src="https://img.shields.io/badge/SQLite-local-003B57?style=for-the-badge&logo=sqlite&logoColor=white" alt="SQLite local" />
+  <img src="https://img.shields.io/github/actions/workflow/status/Luiss2080/AutoCuenta/ci.yml?branch=main&style=for-the-badge&label=CI" alt="Estado de CI" />
+  <img src="https://img.shields.io/badge/licencia-MIT-green?style=for-the-badge" alt="licencia MIT" />
+  <img src="https://img.shields.io/github/last-commit/Luiss2080/AutoCuenta?style=for-the-badge&color=0ea5e9" alt="Último commit" />
+  <p>
+    <a href="#-inicio-rápido">Inicio rápido</a> ·
+    <a href="#-características">Características</a> ·
+    <a href="#️-arquitectura">Arquitectura</a> ·
+    <a href="#-pruebas">Pruebas</a> ·
+    <a href="#-lo-que-todavía-no-existe">Limitaciones</a> ·
+    <a href="#-contribuir">Contribuir</a>
+  </p>
 </div>
 
----
+**AutoCuenta** es una app móvil para Android e iOS que funciona sin conexión: los datos quedan en el teléfono.
 
-## Propuesta
+**Para:** dueños de taxis, micros y motos de reparto · **Estado:** 1.0 programada y probada en la vista web; falta el piloto en teléfono.
 
-Liquidación diaria del chofer, deudas pendientes y ganancia real por vehículo.
+## 🎬 Vista rápida
 
-**Para:** Dueños de taxis, micros y motos de reparto · **Estado:** 1.0 programada y probada en la vista web; falta el piloto en teléfono.
+Capturas reales de la app en el navegador, a tamaño de celular, con datos de ejemplo ficticios.
 
-## Características
+<table>
+ <tr>
+  <td align="center" valign="top"><img src="docs/capturas/dueno-cel/00-login.png" width="240" alt="Inicio de sesión"><br><sub>Inicio de sesión</sub></td>
+  <td align="center" valign="top"><img src="docs/capturas/dueno-cel/01-inicio.png" width="240" alt="Inicio del dueño"><br><sub>Inicio del dueño</sub></td>
+  <td align="center" valign="top"><img src="docs/capturas/dueno-cel/02-vehiculos-y-choferes.png" width="240" alt="Vehículos y choferes"><br><sub>Vehículos y choferes</sub></td>
+  <td align="center" valign="top"><img src="docs/capturas/dueno-cel/05-entrega-diaria.png" width="240" alt="Entrega diaria"><br><sub>Entrega diaria</sub></td>
+ </tr>
+ <tr>
+  <td align="center" valign="top"><img src="docs/capturas/dueno-cel/08-deudas-y-adelantos.png" width="240" alt="Deudas y adelantos"><br><sub>Deudas y adelantos</sub></td>
+  <td align="center" valign="top"><img src="docs/capturas/dueno-cel/11-ganancia-vehiculo.png" width="240" alt="Ganancia por vehículo"><br><sub>Ganancia por vehículo</sub></td>
+  <td align="center" valign="top"><img src="docs/capturas/chofer-cel/01-inicio.png" width="240" alt="Inicio del chofer"><br><sub>Inicio del chofer</sub></td>
+  <td align="center" valign="top"><img src="docs/capturas/dueno-cel-oscuro/12-estadisticas.png" width="240" alt="Estadísticas, tema oscuro"><br><sub>Estadísticas, tema oscuro</sub></td>
+ </tr>
+</table>
+
+En tablet:
+
+<table>
+ <tr>
+  <td align="center" valign="top"><img src="docs/capturas/dueno-tablet/01-inicio.png" width="420" alt="Inicio"><br><sub>Inicio</sub></td>
+  <td align="center" valign="top"><img src="docs/capturas/dueno-tablet/08-estadisticas.png" width="420" alt="Estadísticas"><br><sub>Estadísticas</sub></td>
+ </tr>
+</table>
+
+Más capturas por rol en [docs/capturas](docs/capturas).
+
+```text
+Vehículo y chofer → turno y cuota → entrega diaria → gastos y deudas
+   → liquidación en PDF o WhatsApp → ganancia por vehículo
+```
+
+## ✨ Características
 
 - **Vehículos y choferes**: fichas, asignación por turno (día, noche o completo) con cuota fija o porcentaje; un vehículo no tiene dos choferes en el mismo turno.
 - **Entrega diaria**: lo pactado contra lo entregado, faltantes, sobrantes y días libres que no generan deuda.
@@ -37,9 +71,16 @@ Liquidación diaria del chofer, deudas pendientes y ganancia real por vehículo.
 - Roles dueño, encargado y chofer con login local; avisos, historial, estadísticas, favoritos, ayuda y reclamos.
 - Respaldo y restauración en archivo, tema claro u oscuro, tamaño de letra, celular y tablet. Todo sin conexión.
 
-Cuentas de prueba en [docs/CREDENCIALES.md](docs/CREDENCIALES.md) y guía en [docs/GUIA-DE-USO.md](docs/GUIA-DE-USO.md).
+Guía en [docs/GUIA-DE-USO.md](docs/GUIA-DE-USO.md).
 
-## Stack
+## 🏗️ Arquitectura
+
+```mermaid
+flowchart LR
+    P["Pantallas<br/>app/ (Expo Router)"] --> C["Componentes y reglas<br/>src/components y src/lib"]
+    C --> D["Consultas y migraciones<br/>src/db"]
+    D --> S[("SQLite<br/>en el dispositivo")]
+```
 
 | Capa | Tecnología |
 |---|---|
@@ -50,59 +91,73 @@ Cuentas de prueba en [docs/CREDENCIALES.md](docs/CREDENCIALES.md) y guía en [do
 | Documentos | expo-print y expo-sharing |
 | Pruebas | Jest |
 
-## Roadmap
+<details>
+<summary>Estructura de carpetas</summary>
 
-1. Completar la base
-2. Núcleo de la propuesta
-3. Diferenciador
-4. Piloto y lanzamiento
-
-[Propuesta](docs/PROPUESTA.md) · [Especificación](docs/SPEC.md) · [Plan](docs/PLAN.md) · [Planning](docs/PLANNING.md) · [Roadmap](docs/ROADMAP.md) · [Backlog](docs/BACKLOG.md) · [Estado](docs/ESTADO.md) · [Auditoría](docs/AUDITORIA.md)
-
-## Estructura
-
-```
+```text
 AutoCuenta/
-├── app/            # Pantallas y rutas
-├── src/db/         # Base SQLite, migraciones y consultas
-├── src/lib/        # Reglas de negocio con pruebas
-├── src/components/ # Componentes reutilizables
-├── src/ui/         # Tema, paleta e imágenes
-├── assets/images/  # Imágenes de la app
-└── docs/           # Propuesta, planes, auditoría y capturas
+├── app/        # Pantallas y rutas (Expo Router)
+├── src/        # Base de datos, componentes y lógica
+├── docs/       # Propuesta, planes, capturas y estado
+└── .github/    # CI y plantillas
 ```
 
-## Configuración
+</details>
 
-Requisitos: Node.js 20+ y Expo Go o un emulador.
+## 🚀 Inicio rápido
 
-```bash
-git clone https://github.com/Luiss2080/AutoCuenta.git
-cd AutoCuenta
-npm install
-npx expo start
-```
+| Requisito | Versión |
+|---|---|
+| Node.js | 20 o superior |
+| Teléfono o emulador | Expo Go, o un emulador de Android o iOS |
 
-## Pruebas
+1. Clona el repositorio e instala las dependencias.
+   ```bash
+   git clone https://github.com/Luiss2080/AutoCuenta.git
+   cd AutoCuenta
+   npm install
+   ```
+2. Levanta la app y escanea el código QR con Expo Go. La base local se crea sola en el primer arranque.
+   ```bash
+   npx expo start
+   ```
+3. O mírala en el navegador.
+   ```bash
+   npx expo start --web
+   ```
+
+Cuentas de prueba (solo en desarrollo): [docs/CREDENCIALES.md](docs/CREDENCIALES.md).
+
+## 🧪 Pruebas
 
 ```bash
 npm test
 npx tsc --noEmit
-npx expo lint
+npm run lint
 ```
 
-## Contribuir
+## 🔒 Seguridad
 
-Lee la [guía de contribución](CONTRIBUTING.md) y el [código de conducta](CODE_OF_CONDUCT.md). Seguridad: [SECURITY.md](SECURITY.md). Ayuda: [SUPPORT.md](SUPPORT.md).
+- Los datos se guardan solo en el dispositivo (SQLite): no hay servidor ni cuentas en la nube.
+- Las contraseñas locales se guardan con sal y hash. Protegen la entrada a la app, pero no reemplazan el bloqueo del teléfono.
+- El respaldo se hace a mano: si se pierde el teléfono sin haber guardado uno, se pierden los datos.
+- Los problemas de seguridad se informan según la [política de seguridad](SECURITY.md).
 
-## Licencia
+## 🚧 Lo que todavía no existe
 
-Licencia MIT. Ver [LICENSE](LICENSE).
+- Prueba en un teléfono real y piloto con clientes: hasta ahora se verificó en el navegador.
+- Sincronización entre teléfonos: no hay servidor.
 
----
+📋 [Propuesta](docs/PROPUESTA.md) · [Especificación base](docs/SPEC.md) · [Plan](docs/PLAN.md) · [Planning](docs/PLANNING.md) · [Roadmap](docs/ROADMAP.md) · [Backlog](docs/BACKLOG.md) · [Estado del código](docs/ESTADO.md) · [Auditoría](docs/AUDITORIA.md)
+
+## 🤝 Contribuir
+
+¡Las contribuciones son bienvenidas! Lee la [guía de contribución](CONTRIBUTING.md) y el [código de conducta](CODE_OF_CONDUCT.md) antes de abrir un pull request. Para errores o ideas abre un [issue](../../issues/new); los problemas de seguridad se informan según la [política de seguridad](SECURITY.md). Ayuda en [SUPPORT.md](SUPPORT.md) y cambios en el [CHANGELOG](CHANGELOG.md).
+
+## 📄 Licencia
+
+Distribuido bajo la licencia **MIT**. Ver [LICENSE](LICENSE).
 
 <div align="center">
-
-Hecho por [Luiss2080](https://github.com/Luiss2080)
-
+  <sub>Hecho por Luiss2080 · AutoCuenta</sub>
 </div>
