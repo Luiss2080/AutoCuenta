@@ -27,33 +27,27 @@
 
 ## 🎬 Vista rápida
 
-Capturas reales de la app en el navegador, a tamaño de celular, con datos de ejemplo ficticios.
+<p align="center">
+  <img src="docs/capturas/dueno-tablet/01-inicio.png" width="85%" alt="Inicio del dueño en tablet: ganancia del mes de la flota en Bs, accesos rápidos a entrega, gasto y adelanto, vehículos favoritos y gráfico de los últimos 7 días" />
+</p>
 
-<table>
- <tr>
-  <td align="center" valign="top"><img src="docs/capturas/dueno-cel/00-login.png" width="240" alt="Inicio de sesión"><br><sub>Inicio de sesión</sub></td>
-  <td align="center" valign="top"><img src="docs/capturas/dueno-cel/01-inicio.png" width="240" alt="Inicio del dueño"><br><sub>Inicio del dueño</sub></td>
-  <td align="center" valign="top"><img src="docs/capturas/dueno-cel/02-vehiculos-y-choferes.png" width="240" alt="Vehículos y choferes"><br><sub>Vehículos y choferes</sub></td>
-  <td align="center" valign="top"><img src="docs/capturas/dueno-cel/05-entrega-diaria.png" width="240" alt="Entrega diaria"><br><sub>Entrega diaria</sub></td>
- </tr>
- <tr>
-  <td align="center" valign="top"><img src="docs/capturas/dueno-cel/08-deudas-y-adelantos.png" width="240" alt="Deudas y adelantos"><br><sub>Deudas y adelantos</sub></td>
-  <td align="center" valign="top"><img src="docs/capturas/dueno-cel/11-ganancia-vehiculo.png" width="240" alt="Ganancia por vehículo"><br><sub>Ganancia por vehículo</sub></td>
-  <td align="center" valign="top"><img src="docs/capturas/chofer-cel/01-inicio.png" width="240" alt="Inicio del chofer"><br><sub>Inicio del chofer</sub></td>
-  <td align="center" valign="top"><img src="docs/capturas/dueno-cel-oscuro/12-estadisticas.png" width="240" alt="Estadísticas, tema oscuro"><br><sub>Estadísticas, tema oscuro</sub></td>
- </tr>
-</table>
+<sub>Capturas reales de la app corriendo en el navegador (`npx expo start --web`), con datos de demostración ficticios. La app es solo móvil: las «capturas de escritorio» son de la vista de tablet (820×1180) y las demás, de celular (412×915).</sub>
 
-En tablet:
+| Vehículos y choferes | Entrega diaria |
+|---|---|
+| <img src="docs/capturas/dueno-tablet/02-vehiculos-y-choferes.png" alt="Lista de la flota con cinco vehículos, alertas de seguro y revisión, buscador y orden por entregado" /> | <img src="docs/capturas/dueno-tablet/05-entrega-diaria.png" alt="Entrega del día con lo pactado, lo entregado, pendientes y estado de cada chofer" /> |
+| **Gastos por categoría** | **Ganancia por vehículo** |
+| <img src="docs/capturas/dueno-tablet/06-gastos.png" alt="Gastos con filtros por periodo, responsable y categoría, agrupados por día con montos en Bs" /> | <img src="docs/capturas/dueno-tablet/07-ganancia-vehiculo.png" alt="Ranking mensual de ganancia por vehículo con margen y botones para PDF y CSV" /> |
+| **Liquidación con vista previa** | **Estadísticas** |
+| <img src="docs/capturas/dueno-tablet/09-comprobante-liquidacion_chofer_1.png" alt="Liquidación de un chofer con periodo, turno, vista previa de pactado, entregado y saldo final" /> | <img src="docs/capturas/dueno-tablet/08-estadisticas.png" alt="Estadísticas de seis meses con entregas y gastos por mes, gastos por categoría y choferes que más deben" /> |
 
-<table>
- <tr>
-  <td align="center" valign="top"><img src="docs/capturas/dueno-tablet/01-inicio.png" width="420" alt="Inicio"><br><sub>Inicio</sub></td>
-  <td align="center" valign="top"><img src="docs/capturas/dueno-tablet/08-estadisticas.png" width="420" alt="Estadísticas"><br><sub>Estadísticas</sub></td>
- </tr>
-</table>
+**Versión celular (412×915)**
 
-Más capturas por rol en [docs/capturas](docs/capturas).
+| Deudas y adelantos | Vista del chofer | Tema oscuro |
+|---|---|---|
+| <img src="docs/capturas/dueno-cel/08-deudas-y-adelantos.png" width="260" alt="Deudas y adelantos en celular: cuánto deben los choferes, filtros y lista de saldos en Bs" /> | <img src="docs/capturas/chofer-cel/01-inicio.png" width="260" alt="Inicio del chofer con su deuda total y cómo se forma el saldo" /> | <img src="docs/capturas/dueno-cel-oscuro/12-estadisticas.png" width="260" alt="Estadísticas en celular con tema oscuro" /> |
+
+Más capturas por rol (dueño, encargado y chofer; celular, tablet, claro y oscuro) en [docs/capturas](docs/capturas).
 
 ```text
 Vehículo y chofer → turno y cuota → entrega diaria → gastos y deudas
@@ -135,6 +129,8 @@ npm test
 npx tsc --noEmit
 npm run lint
 ```
+
+Última ejecución: **87 pruebas en 18 suites, todas pasan** (Jest); `tsc --noEmit` y `eslint` sin errores. El CI (GitHub Actions) repite estos pasos.
 
 ## 🔒 Seguridad
 
